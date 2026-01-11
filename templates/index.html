@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Myocardium AI</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: radial-gradient(circle at top, #2b003a, #120018);
+        color: white;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 40px;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 48px;
+        margin-bottom: 10px;
+        color: #ffccff;
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        text-align: center;
+        font-size: 18px;
+        margin-bottom: 40px;
+        color: #d8b6ff;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        font-size: 13px;
+        margin-bottom: 5px;
+        color: #e3c9ff;
+    }
+
+    input {
+        padding: 10px;
+        border-radius: 6px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .btn {
+        margin-top: 30px;
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(90deg, #ff00cc, #7a00ff);
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    .result {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 28px;
+        color: #ffccff;
+    }
+
+    footer {
+        margin-top: 80px;
+        text-align: center;
+        font-size: 12px;
+        color: #a088c7;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h1>Myocardium AI</h1>
+    <div class="subtitle">
+        Plataforma de Inteligencia Artificial para evaluación temprana de riesgo de infarto cardíaco.<br>
+        Analiza biomarcadores, signos vitales y variables clínicas para estimar la probabilidad de un evento cardíaco.
+    </div>
+
+    <div class="form-grid">
+        <div class="field">
+            <label>Edad</label>
+            <input id="Age" type="number">
+        </div>
+        <div class="field">
+            <label>Género (1=Hombre, 0=Mujer)</label>
+            <input id="Gender" type="number">
+        </div>
+        <div class="field">
+            <label>Frecuencia cardíaca</label>
+            <input id="Heart rate" type="number">
+        </div>
+        <div class="field">
+            <label>Presión sistólica</label>
+            <input id="Systolic blood pressure" type="number">
+        </div>
+
+        <div class="field">
+            <label>Presión diastólica</label>
+            <input id="Diastolic blood pressure" type="number">
+        </div>
+        <div class="field">
+            <label>Glucosa</label>
+            <input id="Blood sugar" type="number">
+        </div>
+        <div class="field">
+            <label>CK-MB</label>
+            <input id="CK-MB" type="number" step="0.01">
+        </div>
+        <div class="field">
+            <label>Troponina</label>
+            <input id="Troponin" type="number" step="0.001">
+        </div>
+    </div>
+
+    <button class="btn" onclick="predict()">Evaluar Riesgo Cardíaco</button>
+
+    <div class="result" id="result"></div>
+
+    <footer>
+        Desarrollado por Arquitecto Senior IA — Alberto Enrique Díaz Letelier
+    </footer>
+</div>
+
+<script>
+async function predict() {
+    const data = {
+        "Age": document.getElementById("Age").value,
+        "Gender": document.getElementById("Gender").value,
+        "Heart rate": document.getElementById("Heart rate").value,
+        "Systolic blood pressure": document.getElementById("Systolic blood pressure").value,
+        "Diastolic blood pressure": document.getElementById("Diastolic blood pressure").value,
+        "Blood sugar": document.getElementById("Blood sugar").value,
+        "CK-MB": document.getElementById("CK-MB").value,
+        "Troponin": document.getElementById("Troponin").value
+    };
+
+    const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    document.getElementById("result").innerHTML =
+        "Probabilidad de infarto: <b>" + (result.probability * 100).toFixed(2) + "%</b>";
+}
+</script>
+
+</body>
+</html>
